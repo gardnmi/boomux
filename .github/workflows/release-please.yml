@@ -80,7 +80,7 @@ jobs:
           ${{ (github.event_name == 'workflow_run') &&
               steps.pending-draft.outputs.exists != 'true' }}
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           config-file: release-please-config.json
@@ -92,7 +92,7 @@ jobs:
           ${{ (github.event_name == 'workflow_run') &&
               steps.pending-draft.outputs.exists != 'true' &&
               steps.release.outputs.release_created != 'true' }}
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           config-file: release-please-config.json
@@ -199,7 +199,7 @@ jobs:
 
       - name: Cache recovery dependencies
         if: ${{ github.event_name == 'workflow_dispatch' }}
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: release-${{ matrix.target }}
           key: ubuntu-24.04-release-${{ matrix.target }}
@@ -266,7 +266,7 @@ jobs:
           version: 0.15.2
       - name: Cache recovery dependencies
         if: ${{ github.event_name == 'workflow_dispatch' }}
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: macos-preview-release-v1
           save-if: false
